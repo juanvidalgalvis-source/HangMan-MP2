@@ -5,9 +5,9 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>co.edu.univalle.poe</groupId>
-    <artifactId>MVC</artifactId>
+    <artifactId>hangman</artifactId>
     <version>1.0-SNAPSHOT</version>
-    <name>MVC</name>
+    <name>Hangman</name>
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
@@ -52,6 +52,11 @@
                 </configuration>
             </plugin>
             <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.2.5</version>
+            </plugin>
+            <plugin>
                 <groupId>org.openjfx</groupId>
                 <artifactId>javafx-maven-plugin</artifactId>
                 <version>0.0.8</version>
@@ -60,7 +65,7 @@
                         <!-- Default configuration for running with: mvn clean javafx:run -->
                         <id>default-cli</id>
                         <configuration>
-                            <mainClass>co.edu.univalle.poe.mvc/co.edu.univalle.poe.mvc.PersonalRecordApplication</mainClass>
+                            <mainClass>co.edu.univalle.poe.mvc/co.edu.univalle.poe.mvc.HangmanApplication</mainClass>
                             <launcher>app</launcher>
                             <jlinkZipName>app</jlinkZipName>
                             <jlinkImageName>app</jlinkImageName>
