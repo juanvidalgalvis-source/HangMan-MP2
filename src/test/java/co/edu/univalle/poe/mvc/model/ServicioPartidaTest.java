@@ -10,6 +10,7 @@ import java.nio.file.Path;
 import java.util.Random;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class ServicioPartidaTest {
@@ -63,6 +64,21 @@ class ServicioPartidaTest {
         ServicioPartida servicio = crearServicio(directorioTemporal.resolve("no-existe.txt"));
 
         assertThrows(IOException.class, () -> servicio.iniciarPartida("Sara"));
+    }
+
+    @Test
+    void cadaPartidaNuevaEmpiezaSinLetrasProbadas() throws IOException {
+        Path diccionario = directorioTemporal.resolve("palabras.txt");
+        Files.write(diccionario, "palabra\n".getBytes(StandardCharsets.UTF_8));
+        ServicioPartida servicio = crearServicio(diccionario);
+
+        Partida primera = servicio.iniciarPartida("Sara");
+        primera.procesarLetra("x");
+        Partida nueva = servicio.iniciarPartida("Sara");
+
+        assertEquals(6, nueva.getIntentosRestantes());
+        assertFalse(nueva.getLetrasProbadas().contains('x'));
+        assertEquals(Partida.Estado.EN_CURSO, nueva.getEstado());
     }
 
     private ServicioPartida crearServicio(Path diccionario) {

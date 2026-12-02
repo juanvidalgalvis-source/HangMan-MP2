@@ -11,6 +11,7 @@
 <VBox alignment="TOP_CENTER" spacing="18.0"
       xmlns="http://javafx.com/javafx/21.0.6"
       xmlns:fx="http://javafx.com/fxml/1"
+      fx:id="contenedorRaiz"
       fx:controller="co.edu.univalle.poe.mvc.controller.HangmanController">
     <padding>
         <Insets top="24.0" right="28.0" bottom="24.0" left="28.0"/>
