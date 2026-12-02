@@ -3,18 +3,19 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextArea?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<VBox alignment="TOP_CENTER" spacing="18.0"
+<VBox alignment="TOP_CENTER" spacing="16.0"
       xmlns="http://javafx.com/javafx/21.0.6"
       xmlns:fx="http://javafx.com/fxml/1"
       fx:id="contenedorRaiz"
       fx:controller="co.edu.univalle.poe.mvc.controller.HangmanController">
     <padding>
-        <Insets top="24.0" right="28.0" bottom="24.0" left="28.0"/>
+        <Insets top="22.0" right="28.0" bottom="22.0" left="28.0"/>
     </padding>
     <children>
         <Label text="HANGMAN">
@@ -50,5 +51,26 @@
             </children>
         </VBox>
         <Label fx:id="lblMensaje" text="Escribe tu nombre y pulsa Nueva partida." wrapText="true"/>
+        <VBox spacing="8.0"
+              style="-fx-background-color: #ffffff; -fx-background-radius: 8; -fx-border-color: #cfd8dc; -fx-border-radius: 8;">
+            <padding>
+                <Insets top="12.0" right="16.0" bottom="12.0" left="16.0"/>
+            </padding>
+            <children>
+                <HBox alignment="CENTER_LEFT" spacing="12.0">
+                    <children>
+                        <Label text="Historial de partidas">
+                            <font>
+                                <Font name="System Bold" size="16.0"/>
+                            </font>
+                        </Label>
+                        <Button text="Ver historial" onAction="#verHistorial"/>
+                    </children>
+                </HBox>
+                <TextArea fx:id="txtHistorial" editable="false" wrapText="true"
+                          prefRowCount="4" promptText="Los resultados guardados aparecerán aquí."/>
+                <Label fx:id="lblEstadoHistorial" wrapText="true"/>
+            </children>
+        </VBox>
     </children>
 </VBox>

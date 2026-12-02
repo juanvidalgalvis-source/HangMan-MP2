@@ -1,0 +1,7 @@
+yo,teclado,Victoria,0
+yo2,computador,Victoria,0
+yo3,java,Victoria,0
+yo3,programacion,Victoria,0
+yo3,ahorcado,Derrota,6
+yo4,ventana,Victoria,3
+yo8,java,Victoria,1
